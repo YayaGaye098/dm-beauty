@@ -1,0 +1,24 @@
+.notfound-page {
+  padding: var(--section-lg) 0;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+}
+
+.notfound-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gutter-md);
+}
+
+.notfound-content h1 {
+  font-family: var(--font-display);
+  font-size: 40px;
+}
+
+.notfound-content p {
+  color: var(--on-surface-muted);
+  max-width: 440px;
+}

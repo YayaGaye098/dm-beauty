@@ -1,0 +1,141 @@
+:root {
+  /* Palette identitaire DM Beauty */
+  --noir-profond: #050505;
+  --or-metallise: #d4af37;
+  --blanc-casse: #faf8f5;
+  --beige-champagne: #f3e8d6;
+
+  /* Rôles sémantiques */
+  --primary: #050505;
+  --on-primary: #faf8f5;
+  --secondary: #d4af37;
+  --on-secondary: #050505;
+  --accent: #d4af37;
+  --on-accent: #050505;
+  --accent-dark: #735c00;
+  --on-accent-dark: #ffffff;
+
+  /* Surfaces */
+  --surface: #faf8f5;
+  --on-surface: #1c1b1b;
+  --surface-champagne: #f3e8d6;
+  --on-surface-champagne: #1c1b1b;
+  --surface-container: #ece1cf;
+  --on-surface-container: #201b10;
+  --surface-container-low: #fbf0d8;
+  --surface-dark: #111111;
+  --on-surface-dark: #faf8f5;
+  --surface-dark-elevated: #1c1b1b;
+  --on-surface-muted: #5f5e5e;
+
+  /* Bordures */
+  --outline: #7f7663;
+  --outline-variant: #d0c5af;
+
+  /* Fonctionnel */
+  --whatsapp: #25d366;
+  --on-whatsapp: #050505;
+  --success: #1b6b3a;
+  --success-container: #dcfce7;
+  --on-success-container: #14532d;
+  --warning: #9a5b00;
+  --warning-container: #fef3c7;
+  --on-warning-container: #78350f;
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+
+  /* Typographie */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Raleway', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Source Code Pro', monospace;
+
+  /* Espacements */
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 16px;
+  --gutter-lg: 24px;
+  --gutter-xl: 32px;
+  --section-sm: 48px;
+  --section-lg: 80px;
+  --max-width: 1280px;
+
+  /* Rayons & transitions */
+  --radius-sm: 2px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-smooth: 250ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gutter-lg);
+  padding-right: var(--gutter-lg);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}

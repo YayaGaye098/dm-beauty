@@ -1,0 +1,121 @@
+.about-hero {
+  background-color: var(--noir-profond);
+  color: var(--on-primary);
+  padding: var(--section-lg) 0 var(--section-sm);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.about-hero__title {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.about-hero__subtitle {
+  color: var(--beige-champagne);
+  max-width: 640px;
+  font-size: 17px;
+}
+
+.about-story {
+  padding: var(--section-lg) 0;
+  background-color: var(--surface);
+}
+
+.about-story__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter-xl);
+  align-items: center;
+}
+
+.about-story__media {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--outline-variant);
+  aspect-ratio: 4 / 3;
+}
+
+.about-story__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-story__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-md);
+}
+
+.about-story__content p {
+  color: var(--on-surface-muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.about-story__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gutter-md);
+  padding-top: var(--gutter-sm);
+}
+
+.about-values {
+  padding: var(--section-lg) 0;
+  background-color: var(--surface-champagne);
+  border-top: 1px solid var(--outline-variant);
+}
+
+.about-values__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter-lg);
+}
+
+.about-value-card {
+  background-color: var(--surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  padding: var(--gutter-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-value-card svg {
+  color: var(--accent-dark);
+}
+
+.about-value-card h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.about-value-card p {
+  color: var(--on-surface-muted);
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .about-values__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .about-story__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-values__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero__title {
+    font-size: 30px;
+  }
+}
