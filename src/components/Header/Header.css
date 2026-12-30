@@ -132,9 +132,36 @@
   width: 100%;
 }
 
+@media (max-width: 639px) {
+  .dm-header__inner {
+    min-height: 56px;
+  }
+
+  .dm-header__logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .dm-header__title {
+    font-size: 16px;
+  }
+
+  .dm-header__subtitle {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .dm-header__burger {
+    width: 36px;
+    height: 36px;
+  }
+}
+
 @media (min-width: 640px) {
   .dm-header__cta {
     display: inline-flex;
+    padding: 8px 14px;
+    font-size: 12px;
   }
 }
 
