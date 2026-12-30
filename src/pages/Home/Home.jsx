@@ -7,6 +7,39 @@ import { getHeroSlides } from '../../services/heroService';
 import { SALON_CONFIG } from '../../config/salonConfig';
 import './Home.css';
 
+const SERVICES_EXPERTISE = [
+  {
+    titre: 'Maquillage Professionnel',
+    description: 'Teint unifié, regard travaillé et tenue longue durée pour vos shootings et événements.',
+    image: '/images/realisations/image_5.png',
+  },
+  {
+    titre: 'Maquillage Cérémonie',
+    description: 'Mise en beauté éclatante pour mariages, baptêmes, fiançailles et soirées.',
+    image: '/images/realisations/image_9.png',
+  },
+  {
+    titre: 'Tresses Africaines',
+    description: 'Tresses nettes, nattes collées et styles traditionnels ou modernes.',
+    image: '/images/realisations/image_3.png',
+  },
+  {
+    titre: 'Pose d’ongles',
+    description: 'Manucure soignée, gel, capsules et finitions élégantes.',
+    image: '/images/prestations/image_2.png',
+  },
+  {
+    titre: 'Pose de cils',
+    description: 'Extension et rehaussement pour un regard intense et naturel.',
+    image: '/images/prestations/image_4.png',
+  },
+  {
+    titre: 'Fermeture & Fabrication de perruques',
+    description: 'Confection sur mesure, pose invisible et entretien de perruques.',
+    image: '/images/realisations/image_4.png',
+  },
+];
+
 const AVANTAGES = [
   {
     icon: Sparkles,
@@ -74,6 +107,10 @@ export default function Home() {
           <h1 className="home-hero__title">
             Révélez votre beauté, sublimez votre style.
           </h1>
+          <p className="home-hero__ticker" key={currentSlide}>
+            {heroSlides[currentSlide]?.accroche ||
+              'Pour vos cérémonies : baptême, mariage, soirée...'}
+          </p>
           <p className="home-hero__subtitle">
             DM Beauty est un espace raffiné dédié à la coiffure et à la beauté féminine,
             où chaque geste célèbre votre élégance naturelle.
@@ -189,6 +226,35 @@ export default function Home() {
                       Réserver
                     </Link>
                   </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* NOS SERVICES */}
+      <section className="home-expertise">
+        <div className="container">
+          <div className="home-section-header">
+            <div>
+              <span className="section-eyebrow">Savoir-faire</span>
+              <h2 className="section-title">Nos Services</h2>
+            </div>
+            <Link to="/reservation" className="home-section-link">
+              Prendre rendez-vous
+            </Link>
+          </div>
+
+          <div className="home-expertise__grid">
+            {SERVICES_EXPERTISE.map((service) => (
+              <article key={service.titre} className="home-expertise-card">
+                <div className="home-expertise-card__media">
+                  <img src={service.image} alt={service.titre} />
+                </div>
+                <div className="home-expertise-card__body">
+                  <h3>{service.titre}</h3>
+                  <p>{service.description}</p>
                 </div>
               </article>
             ))}
