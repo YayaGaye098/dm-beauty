@@ -167,7 +167,11 @@ export default function Home() {
             {prestations.map((item) => (
               <article key={item.id} className="home-service-card">
                 <div className="home-service-card__media">
-                  <img src={item.image} alt={item.nom} />
+                  {item.mediaType === 'video' ? (
+                    <video src={item.image} muted loop autoPlay playsInline style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  ) : (
+                    <img src={item.image} alt={item.nom} />
+                  )}
                 </div>
                 <div className="home-service-card__body">
                   <div>

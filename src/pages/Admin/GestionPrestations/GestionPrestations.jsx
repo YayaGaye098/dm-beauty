@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Trash2, Plus } from 'lucide-react';
+import { Trash2, Plus, Upload, Star } from 'lucide-react';
 import {
   getPrestations,
   addPrestation,
@@ -16,7 +16,32 @@ export default function GestionPrestations() {
     duree: '45 min',
     description: '',
     image: '/images/prestations/image_2.png',
+    mediaType: 'image',
+    populaire: false,
   });
+
+  const handleMediaUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.type.startsWith('video/')) {
+      const videoUrl = URL.createObjectURL(file);
+      setForm((prev) => ({ ...prev, image: videoUrl, mediaType: 'video' }));
+      return;
+    }
+
+    if (file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setForm((prev) => ({
+          ...prev,
+          image: typeof reader.result === 'string' ? reader.result : prev.image,
+          mediaType: 'image',
+        }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const handleAdd = (e) => {
     e.preventDefault();
@@ -30,7 +55,14 @@ export default function GestionPrestations() {
       duree: '45 min',
       description: '',
       image: '/images/prestations/image_2.png',
+      mediaType: 'image',
+      populaire: false,
     });
+  };
+
+  const handleTogglePopulaire = (id, current) => {
+    const updated = updatePrestation(id, { populaire: !current });
+    setPrestations(updated);
   };
 
   const handlePriceChange = (id, nouveauPrix) => {
@@ -93,6 +125,37 @@ export default function GestionPrestations() {
             onChange={(e) => setForm({ ...form, description: e.target.value })}
             style={{ padding: '10px', border: '1px solid var(--outline-variant)' }}
           />
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+            <label
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '10px 14px',
+                border: '1px dashed var(--outline)',
+                borderRadius: '4px',
+                cursor: 'pointer',
+                fontSize: '14px',
+              }}
+            >
+              <Upload size={16} />
+              <span>Photo ou vidéo (PC / Téléphone)</span>
+              <input
+                type="file"
+                accept="image/*,video/*"
+                onChange={handleMediaUpload}
+                style={{ display: 'none' }}
+              />
+            </label>
+            <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '14px', cursor: 'pointer' }}>
+              <input
+                type="checkbox"
+                checked={form.populaire}
+                onChange={(e) => setForm({ ...form, populaire: e.target.checked })}
+              />
+              <span>Prestation populaire (affichée à l'accueil)</span>
+            </label>
+          </div>
           <div>
             <button type="submit" className="btn btn-primary">
               <Plus size={16} /> Ajouter
@@ -110,6 +173,7 @@ export default function GestionPrestations() {
                 <th>Catégorie</th>
                 <th>Durée</th>
                 <th>Tarif (FCFA)</th>
+                <th>Populaire</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -134,6 +198,28 @@ export default function GestionPrestations() {
                         fontFamily: 'var(--font-mono)',
                       }}
                     />
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      onClick={() => handleTogglePopulaire(item.id, item.populaire)}
+                      aria-label={`Basculer populaire pour ${item.nom}`}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        padding: '4px 10px',
+                        borderRadius: '9999px',
+                        border: '1px solid var(--outline-variant)',
+                        background: item.populaire ? 'var(--secondary)' : 'transparent',
+                        color: item.populaire ? 'var(--on-secondary)' : 'var(--on-surface-muted)',
+                        fontSize: '12px',
+                        fontWeight: 600,
+                      }}
+                    >
+                      <Star size={14} />
+                      {item.populaire ? 'Oui' : 'Non'}
+                    </button>
                   </td>
                   <td>
                     <button

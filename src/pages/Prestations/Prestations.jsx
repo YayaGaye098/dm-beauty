@@ -51,7 +51,11 @@ export default function Prestations() {
             {prestationsFiltrees.map((item) => (
               <article key={item.id} className="prestation-card">
                 <div className="prestation-card__media">
-                  <img src={item.image} alt={item.nom} />
+                  {item.mediaType === 'video' ? (
+                    <video src={item.image} muted loop autoPlay playsInline style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  ) : (
+                    <img src={item.image} alt={item.nom} />
+                  )}
                   <span className="prestation-card__badge">{item.categorie}</span>
                 </div>
                 <div className="prestation-card__body">
