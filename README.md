@@ -60,3 +60,4 @@ Les coordonnées, horaires et paramètres WhatsApp sont centralisés dans `src/c
 - `VITE_WHATSAPP_NUMBER` : Numéro WhatsApp au format international sans `+` (ex. `221763176776`).
 - `VITE_WHATSAPP_DEFAULT_MESSAGE` : Message prérempli pour le bouton WhatsApp flottant.
 - `VITE_API_BASE_URL` : URL de base d'un futur backend REST.
+"# dm-beauty" 
