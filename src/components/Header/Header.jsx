@@ -6,6 +6,7 @@ import './Header.css';
 const NAV_LINKS = [
   { to: '/', label: 'Accueil', end: true },
   { to: '/prestations', label: 'Prestations' },
+  { to: '/#nos-services', label: 'Nos Services' },
   { to: '/galerie', label: 'Réalisations' },
   { to: '/a-propos', label: 'À propos' },
   { to: '/reservation', label: 'Réservation' },

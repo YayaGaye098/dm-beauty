@@ -234,7 +234,7 @@ export default function Home() {
       </section>
 
       {/* NOS SERVICES */}
-      <section className="home-expertise">
+      <section id="nos-services" className="home-expertise">
         <div className="container">
           <div className="home-section-header">
             <div>
