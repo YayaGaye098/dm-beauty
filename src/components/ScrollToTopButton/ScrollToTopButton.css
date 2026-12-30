@@ -1,0 +1,22 @@
+.dm-scroll-top {
+  position: fixed;
+  bottom: 92px;
+  right: 28px;
+  z-index: 50;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-full);
+  background-color: var(--noir-profond);
+  color: var(--secondary);
+  border: 1px solid var(--secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.dm-scroll-top:hover {
+  transform: translateY(-2px);
+  background-color: var(--surface-dark-elevated);
+}

@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
 import Header from './components/Header/Header';
 import Footer from './components/Footer/Footer';
 import WhatsAppButton from './components/WhatsAppButton/WhatsAppButton';
+import ScrollToTopButton from './components/ScrollToTopButton/ScrollToTopButton';
 import Home from './pages/Home/Home';
 import Prestations from './pages/Prestations/Prestations';
 import Galerie from './pages/Galerie/Galerie';
@@ -24,6 +25,7 @@ function PublicLayout() {
         <Outlet />
       </main>
       <Footer />
+      <ScrollToTopButton />
       <WhatsAppButton />
     </div>
   );
